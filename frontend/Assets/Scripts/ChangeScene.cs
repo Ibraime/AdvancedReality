@@ -9,9 +9,15 @@ using UnityEngine.Events; // This is so that you can extend the pointer handlers
 using UnityEngine.EventSystems;
 public class ChangeScene : MonoBehaviour
 {
-    public bool second=false;
+    public Animator transition;
     public void changeScene(string scenename)
     { 
+        StartCoroutine(animationScene(scenename));
+    }
+
+    IEnumerator animationScene(string scenename){
+        transition.SetTrigger("Start");
+        yield return new WaitForSeconds(1f);
         SceneManager.LoadScene(scenename);
     }
     public void lightFont(PointerEventData eventData)
@@ -23,34 +29,7 @@ public class ChangeScene : MonoBehaviour
         GetComponent<Text>().color = Color.black;
     }
 
-    //private int lastWidth= 0;
-    //private int lastHeight= 0;
     void Update()
     {
-        /*
-        if (Input.GetKeyDown(KeyCode.Escape))
-        {
-            Application.Quit();
-            //UnityEditor.EditorApplication.isPlaying = false;
-        }
-        var width = Screen.width;
-        var height = Screen.height;
-
-        if (lastWidth != width) // if the user is changing the width
-        {
-            // update the height
-            double heightAccordingToWidth = width / 16.0 * 9.0;
-            Screen.SetResolution(width, (int)Math.Ceiling(heightAccordingToWidth), false, 0);
-        }
-        else if (lastHeight != height) // if the user is changing the height
-        {
-            // update the width
-            double widthAccordingToHeight = height / 9.0 * 16.0;
-            Screen.SetResolution((int)Math.Ceiling(widthAccordingToHeight), height, false, 0);
-        }
-
-        lastWidth = width;
-        lastHeight = height;
-        */
     }
 }
