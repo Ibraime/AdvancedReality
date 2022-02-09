@@ -4,6 +4,7 @@ using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
 
+
 using System;
 using System.Net;
 using System.Net.Http;
@@ -11,30 +12,13 @@ using System.Net.Http.Headers;
 using UnityEngine.Networking;
 using UnityEngine.UI;
 using Newtonsoft.Json;
-
 public class LoginTestScript
 {
-    public class OverUserModel
-    {
-        public UserModel user { get; set; }
-        public string access_token { get; set; }
-    }
-
-    public class UserModel
-    {
-        public int id { get; set; }
-        public string username { get; set; }
-        public string password { get; set; }
-        public string mail { get; set; }
-        public bool darkmode { get; set; }
-        public bool isAdmin { get; set; }
-        public DateTime createdAt { get; set; }
-        public DateTime updatedAt { get; set; }
-    }
-
     public int testCounter = 0;
     public bool CreatedAccount = false;
-    public OverUserModel contentUser = null;
+
+    public bool loggedIn = false;
+    public LoginUsers.OverUserModel contentUser = null;
 
     [UnitySetUp]
     public IEnumerator CreateTestUser()
@@ -42,7 +26,7 @@ public class LoginTestScript
         if (!CreatedAccount)
         {
             CreatedAccount = true;
-            var user = new UserModel();
+            var user = new LoginUsers.UserModel();
             user.username = "test";
             user.password = "1234";
             user.mail = "test@gmail.com";
@@ -57,7 +41,7 @@ public class LoginTestScript
 
             if (request.downloadHandler.text.StartsWith("{\"user\":{\"id\""))
             {
-                contentUser = JsonConvert.DeserializeObject<OverUserModel>(request.downloadHandler.text);
+                contentUser = JsonConvert.DeserializeObject<LoginUsers.OverUserModel>(request.downloadHandler.text);
                 Debug.Log("The test user was created " + request.downloadHandler.text);
             }
             else
@@ -66,7 +50,7 @@ public class LoginTestScript
             }
         }
     }
-
+    
     [UnityTest]
     public IEnumerator LoginRight()
     {
