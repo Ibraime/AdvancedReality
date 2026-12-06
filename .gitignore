@@ -1,0 +1,11 @@
+# Unity
+/frontend/[Ll]ibrary/
+/frontend/[Tt]emp/
+/frontend/[Ll]ogs/
+/frontend/[Oo]bj/
+/frontend/[Uu]ser[Ss]ettings/
+*.csproj
+*.sln
+# Node
+node_modules/
+.env
